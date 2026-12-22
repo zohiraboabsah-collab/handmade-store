@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>متجر لمسة إبداع | أعمال يدوية بكل حب</title>
+  <!-- Google Fonts: Cairo & Tajawal -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+            tajawal: ['Tajawal', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --primary: #d96b8a;
+      --primary-hover: #c25574;
+      --primary-soft: rgba(217, 107, 138, 0.12);
+    }
+
+    body {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      background-color: #fcfaf9;
+      color: #2d2629;
+      overflow-x: hidden;
+    }
+
+    .bg-theme { background-color: var(--primary); }
+    .bg-theme:hover { background-color: var(--primary-hover); }
+    .bg-theme-soft { background-color: var(--primary-soft); }
+    .text-theme { color: var(--primary); }
+    .border-theme { border-color: var(--primary); }
+    .ring-theme { --tw-ring-color: var(--primary); }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ==================== HERO BANNER ==================== -->
+  <header class="relative w-full overflow-hidden bg-stone-900 text-white">
+    <img
+      id="heroBannerImg"
+      src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=1200&q=75"
+      onerror="this.src='https://placehold.co/1200x400/d96b8a/ffffff?text=Handmade+Store'"
+      alt="غلاف المتجر"
+      class="w-full h-40 sm:h-52 object-cover opacity-55"
+    />
+    <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/35 to-transparent"></div>
+    <div class="absolute inset-0 max-w-6xl mx-auto px-4 sm:px-6 flex flex-col justify-end pb-5">
+      <div class="inline-flex items-center gap-2 bg-white/15 border border-white/25 px-3 py-1 rounded-full w-fit mb-2 text-xs font-medium">
+        <span class="w-2 h-2 rounded-full bg-theme"></span>
+        <span>صُنع يدوياً بكل حب وشغف</span>
+      </div>
+      <h1 id="storeNameDisplay" class="text-2xl sm:text-3xl font-extrabold">متجر لمسة إبداع</h1>
+      <p id="storeTaglineDisplay" class="text-stone-200 text-xs sm:text-sm mt-1 max-w-xl font-tajawal">
+        تشكيلة مميزة من باقات الورد، كفرات الموبايل، الصمديات وزينة الشعر المصممة خصيصاً لذوقكِ الرفيع
+      </p>
+    </div>
+  </header>
+
+  <!-- ==================== STICKY TOP NAVIGATION BAR ==================== -->
+  <nav class="sticky top-0 z-40 bg-white/95 border-b border-stone-200 shadow-xs">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 h-16 flex items-center gap-3">
+      <!-- Shopping Cart Button (Start of RTL Nav - Right side) -->
+      <button
+        id="openCartBtn"
+        type="button"
+        aria-label="سلة المشتريات"
+        class="relative shrink-0 flex items-center gap-2 bg-theme text-white px-3.5 py-2.5 rounded-2xl shadow-xs transition-colors cursor-pointer"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+        </svg>
+        <span class="text-xs sm:text-sm font-bold">السلة</span>
+        <span
+          id="cartBadge"
+          class="min-w-[22px] h-[22px] px-1.5 rounded-full bg-white text-theme text-xs font-extrabold flex items-center justify-center"
+        >0</span>
+      </button>
+
+      <div class="h-7 w-[1px] bg-stone-200 shrink-0"></div>
+
+      <!-- Horizontal Scrollable Category Tabs -->
+      <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1.5 w-full"></div>
+    </div>
+  </nav>
+
+  <!-- ==================== MAIN PRODUCTS GRID ==================== -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-6">
+    <div class="flex items-center justify-between mb-5">
+      <div>
+        <h2 id="currentCategoryTitle" class="text-lg sm:text-2xl font-bold text-stone-800">جميع المنتجات</h2>
+        <p class="text-xs sm:text-sm text-stone-500 mt-0.5">اختاري اللون المتوفر وأضيفي القطعة للسلة</p>
+      </div>
+      <span id="productsCountBadge" class="text-xs sm:text-sm font-semibold px-3 py-1 rounded-full bg-theme-soft text-theme">
+        0 منتجات
+      </span>
+    </div>
+
+    <div id="productsGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5"></div>
+
+    <!-- Empty State -->
+    <div id="emptyProductsState" class="hidden text-center py-16 px-4 bg-white rounded-2xl border border-stone-200">
+      <div class="w-16 h-16 mx-auto mb-3 rounded-full bg-theme-soft text-theme flex items-center justify-center">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+        </svg>
+      </div>
+      <h3 id="emptyStateTitle" class="text-lg font-bold text-stone-700">لا توجد منتجات حالياً، ترقبوا إضافاتنا الجديدة قريباً!</h3>
+      <p id="emptyStateSubtitle" class="text-sm text-stone-500 mt-1">نعمل بكل حب على تجهيز تشكيلة مميزة من الأعمال اليدوية الرائعة.</p>
+    </div>
+  </main>
+
+  <!-- ==================== FOOTER WITH SUBTLE ADMIN ACCESS ==================== -->
+  <footer class="bg-white border-t border-stone-200 mt-12 py-6 px-4">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-stone-500">
+      <p>جميع الحقوق محفوظة &copy; <span id="footerStoreName">متجر لمسة إبداع</span> — صنع يدوي بكل حب</p>
+      <button
+        id="openAdminLoginBtn"
+        type="button"
+        class="inline-flex items-center gap-1.5 text-stone-400 hover:text-stone-700 py-1.5 px-3 rounded-xl hover:bg-stone-100 cursor-pointer"
+      >
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+        </svg>
+        <span>دخول المشرف</span>
+      </button>
+    </div>
+  </footer>
+
+  <!-- ==================== SLIDE-OVER SHOPPING CART DRAWER ==================== -->
+  <div id="cartOverlay" class="fixed inset-0 z-50 hidden">
+    <div id="cartBackdrop" class="fixed inset-0 bg-black/50"></div>
+    <aside class="fixed inset-y-0 right-0 w-full max-w-md bg-white shadow-2xl flex flex-col z-10">
+      <div class="px-5 py-4 border-b border-stone-200 flex items-center justify-between bg-stone-50">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-theme text-white flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+            </svg>
+          </div>
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-stone-800">سلة المشتريات</h2>
+            <p id="cartDrawerSubtitle" class="text-xs text-stone-500">0 قطع مختارة</p>
+          </div>
+        </div>
+        <button id="closeCartBtn" type="button" class="p-2 rounded-xl text-stone-500 hover:bg-stone-200 cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3"></div>
+
+      <div id="cartCheckoutSection" class="border-t border-stone-200 bg-stone-50 p-4 sm:p-5 space-y-3.5">
+        <div class="space-y-2.5">
+          <div>
+            <label for="customerNameInput" class="block text-xs font-bold text-stone-700 mb-1">
+              الاسم الكامل <span class="text-red-500">*</span>
+            </label>
+            <input
+              id="customerNameInput"
+              type="text"
+              placeholder="مثال: سارة الأحمد"
+              class="w-full px-3.5 py-2.5 text-sm bg-white border border-stone-300 rounded-xl focus:outline-none focus:ring-2 ring-theme"
+            />
+          </div>
+          <div>
+            <label for="customerAddressInput" class="block text-xs font-bold text-stone-700 mb-1">
+              العنوان التفصيلي / ملاحظات إضافية
+            </label>
+            <textarea
+              id="customerAddressInput"
+              rows="2"
+              placeholder="المدينة، الحي، أو أي ملاحظة خاصة بالطلب..."
+              class="w-full px-3.5 py-2 text-sm bg-white border border-stone-300 rounded-xl focus:outline-none focus:ring-2 ring-theme resize-none"
+            ></textarea>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-2 border-t border-stone-200">
+          <span class="text-sm font-bold text-stone-600">المجموع الكلي:</span>
+          <span id="cartTotalPrice" class="text-lg sm:text-xl font-extrabold text-theme">0 ل.س</span>
+        </div>
+
+        <button
+          id="sendWhatsappBtn"
+          type="button"
+          class="w-full py-3.5 px-4 rounded-2xl bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold text-sm sm:text-base shadow-sm flex items-center justify-center gap-2.5 cursor-pointer"
+        >
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2.546 20.2c-.151.512.323.986.835.835l3.032-.892A9.955 9.955 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/>
+          </svg>
+          <span>إرسال الطلب عبر واتساب</span>
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ==================== ADMIN PIN LOGIN MODAL ==================== -->
+  <div id="adminLoginModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div id="adminLoginBackdrop" class="fixed inset-0 bg-black/55"></div>
+    <div class="relative bg-white w-full max-w-sm rounded-2xl shadow-2xl p-6 z-10 text-center">
+      <div class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-theme-soft text-theme flex items-center justify-center">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+        </svg>
+      </div>
+      <h3 class="text-lg font-extrabold text-stone-800">لوحة تحكم المشرف</h3>
+      <p class="text-xs text-stone-500 mt-1">أدخلي الرمز السري لإدارة المنتجات والألوان وإعدادات المتجر</p>
+      <p class="text-[11px] text-stone-400 mt-1">(الرمز الافتراضي: <span class="font-bold text-stone-600">1234</span>)</p>
+
+      <form id="adminLoginForm" class="mt-4 space-y-3">
+        <input
+          id="adminPinInput"
+          type="password"
+          inputmode="numeric"
+          maxlength="10"
+          placeholder="••••"
+          class="w-full text-center tracking-[0.5em] text-xl font-bold py-2.5 px-4 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 ring-theme"
+          required
+        />
+        <p id="adminPinError" class="hidden text-xs text-red-600 font-semibold">الرمز السري غير صحيح، حاولي مرة أخرى.</p>
+        <div class="flex gap-2 pt-1">
+          <button type="submit" class="flex-1 py-2.5 px-4 rounded-xl bg-theme text-white font-bold text-sm cursor-pointer">
+            دخول
+          </button>
+          <button type="button" id="cancelAdminLoginBtn" class="py-2.5 px-4 rounded-xl bg-stone-100 text-stone-700 font-semibold text-sm hover:bg-stone-200 cursor-pointer">
+            إلغاء
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== ADMIN DASHBOARD MODAL ==================== -->
+  <div id="adminDashboardModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-2 sm:p-5">
+    <div class="fixed inset-0 bg-black/60"></div>
+    <div class="relative bg-white w-full max-w-4xl max-h-[92vh] rounded-2xl shadow-2xl flex flex-col overflow-hidden z-10">
+      <!-- Header -->
+      <div class="px-4 sm:px-6 py-4 bg-stone-900 text-white flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="w-3 h-3 rounded-full bg-theme"></span>
+          <h2 class="text-base sm:text-lg font-bold">لوحة تحكم صاحبة المتجر</h2>
+        </div>
+        <button id="closeAdminDashboardBtn" type="button" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs sm:text-sm font-semibold cursor-pointer">
+          إغلاق والعودة للمتجر
+        </button>
+      </div>
+
+      <!-- Tabs -->
+      <div class="flex border-b border-stone-200 bg-stone-50 px-4 sm:px-6 gap-2 pt-2">
+        <button type="button" data-admin-tab="products" class="admin-tab-btn px-4 py-2.5 text-xs sm:text-sm font-bold rounded-t-xl border-b-2 border-theme text-theme bg-white cursor-pointer">
+          إدارة المنتجات والألوان
+        </button>
+        <button type="button" data-admin-tab="settings" class="admin-tab-btn px-4 py-2.5 text-xs sm:text-sm font-bold rounded-t-xl border-b-2 border-transparent text-stone-500 hover:text-stone-800 cursor-pointer">
+          ألوان التطبيق وإعدادات المتجر
+        </button>
+      </div>
+
+      <!-- Body -->
+      <div id="adminModalScrollArea" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-6">
+        <!-- TAB 1: PRODUCTS -->
+        <div id="adminTabProducts" class="space-y-6">
+          <div class="bg-stone-50 border border-stone-200 rounded-2xl p-4 sm:p-5">
+            <div class="flex items-center justify-between mb-4">
+              <h3 id="productFormTitle" class="text-base font-extrabold text-stone-800">إضافة منتج جديد</h3>
+              <button id="resetProductFormBtn" type="button" class="hidden text-xs font-bold text-stone-500 hover:text-stone-800 underline cursor-pointer">
+                إلغاء التعديل وإضافة جديد
+              </button>
+            </div>
+
+            <form id="productForm" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <input type="hidden" id="editProductId" value="" />
+
+              <div>
+                <label class="block text-xs font-bold text-stone-700 mb-1">اسم المنتج *</label>
+                <input id="prodNameInput" type="text" required placeholder="مثال: باقة ورد ساتان ملكية" class="w-full px-3.5 py-2 text-sm bg-white border border-stone-300 rounded-xl focus:outline-none focus:ring-2 ring-theme" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-stone-700 mb-1">القسم *</label>
+                <select id="prodCategoryInput" class="w-full px-3.5 py-2 text-sm bg-white border border-stone-300 rounded-xl focus:outline-none focus:ring-2 ring-theme">
+                  <option value="باقات الورد">باقات الورد</option>
+                  <option value="كفرات الموبايل">كفرات الموبايل</option>
+                  <option value="الصمديات">الصمديات</option>
+                  <option value="زينة شعر">زينة شعر</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-stone-700 mb-1">السعر (أرقام فقط) *</label>
+                <input id="prodPriceInput" type="number" min="0" step="any" required placeholder="مثال: 85000" class="w-full px-3.5 py-2 text-sm bg-white border border-stone-300 rounded-xl focus:outline-none focus:ring-2 ring-theme" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-stone-700 mb-1">صورة المنتج (من الجهاز أو رابط)</label>
+                <div class="flex items-center gap-2">
+                  <label class="shrink-0 px-3 py-2 rounded-xl bg-white border border-stone-300 hover:bg-stone-100 text-xs font-bold text-stone-700 cursor-pointer">
+                    <span>اختر صورة</span>
+                    <input id="prodImageFileInput" type="file" accept="image/*" class="hidden" />
+                  </label>
+                  <input id="prodImageUrlInput" type="text" placeholder="أو الصقي رابط الصورة هنا..." class="w-full px-3 py-2 text-xs bg-white border border-stone-300 rounded-xl focus:outline-none focus:ring-2 ring-theme" />
+                </div>
+              </div>
+
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold text-stone-700 mb-1">وصف المنتج *</label>
+                <textarea id="prodDescInput" rows="2" required placeholder="اكتبي تفاصيل القطعة، الخامات المستخدمة، أو المقاس..." class="w-full px-3.5 py-2 text-sm bg-white border border-stone-300 rounded-xl focus:outline-none focus:ring-2 ring-theme resize-none"></textarea>
+              </div>
+
+              <!-- Dynamic Color Manager -->
+              <div class="sm:col-span-2 bg-white p-3.5 rounded-xl border border-stone-200">
+                <label class="block text-xs font-bold text-stone-700 mb-2">الألوان المتوفرة حالياً لهذا المنتج</label>
+                <div class="flex flex-wrap items-center gap-2 mb-3">
+                  <input id="newColorPicker" type="color" value="#e11d48" class="w-10 h-9 p-0.5 rounded-lg border border-stone-300 cursor-pointer bg-white" />
+                  <input id="newColorNameInput" type="text" placeholder="اسم اللون (مثال: أحمر مخملي)" class="flex-1 min-w-[160px] px-3 py-2 text-xs border border-stone-300 rounded-xl focus:outline-none focus:ring-2 ring-theme" />
+                  <button id="addColorChipBtn" type="button" class="px-3.5 py-2 rounded-xl bg-stone-800 hover:bg-stone-900 text-white text-xs font-bold cursor-pointer">
+                    + إضافة لون
+                  </button>
+                </div>
+                <div id="adminProductColorsList" class="flex flex-wrap gap-2 min-h-[30px]"></div>
+              </div>
+
+              <div class="sm:col-span-2 flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
+                <div class="flex items-center gap-3">
+                  <img id="prodPreviewImg" src="https://placehold.co/100x100/f3e8ee/d96b8a?text=صورة" alt="معاينة" class="w-14 h-14 rounded-xl object-cover border border-stone-200" />
+                  <span class="text-xs text-stone-500">معاينة صورة المنتج (يتم ضغطها تلقائياً)</span>
+                </div>
+                <button type="submit" id="saveProductSubmitBtn" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-theme text-white font-bold text-sm cursor-pointer">
+                  حفظ المنتج في المتجر
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Existing Products & Clear All Button -->
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h3 class="text-base font-extrabold text-stone-800">المنتجات المعروضة حالياً (<span id="adminProductsCount">0</span>)</h3>
+              <div class="flex flex-wrap items-center gap-2">
+                <button id="restoreDemoProductsBtn" type="button" class="px-3 py-1.5 rounded-xl border border-stone-300 bg-white hover:bg-stone-100 text-stone-600 text-xs font-bold cursor-pointer">
+                  استعادة المنتجات التجريبية
+                </button>
+                <button id="clearAllProductsBtn" type="button" class="px-3.5 py-1.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                  </svg>
+                  <span>حذف جميع المنتجات (تفريغ المتجر)</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Inline Confirmation Box (No window.confirm) -->
+            <div id="clearAllConfirmBox" class="hidden mb-4 p-4 rounded-2xl bg-red-50 border border-red-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+              <div>
+                <h4 class="text-sm font-extrabold text-red-800">هل أنتِ متأكدة من حذف جميع المنتجات؟</h4>
+                <p class="text-xs text-red-600 mt-0.5">سيصبح المتجر فارغاً تماماً لتتمكني من إضافة منتجاتكِ الخاصة من الصفر.</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0 w-full sm:w-auto">
+                <button id="confirmClearAllBtn" type="button" class="flex-1 sm:flex-initial px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold cursor-pointer">
+                  نعم، احذف الكل والبدء من الصفر
+                </button>
+                <button id="cancelClearAllBtn" type="button" class="flex-1 sm:flex-initial px-3.5 py-2 rounded-xl bg-white border border-stone-300 hover:bg-stone-100 text-stone-700 text-xs font-bold cursor-pointer">
+                  تراجع
+                </button>
+              </div>
+            </div>
+
+            <div id="adminProductsList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+          </div>
+        </div>
+
+        <!-- TAB 2: STORE & THEME SETTINGS -->
+        <div id="adminTabSettings" class="hidden space-y-5">
+          <form id="storeSettingsForm" class="space-y-5">
+            <div class="bg-stone-50 border border-stone-200 rounded-2xl p-4 sm:p-5">
+              <h3 class="text-base font-extrabold text-stone-800 mb-1">لون هوية التطبيق</h3>
+              <p class="text-xs text-stone-500 mb-4">اختاري لوناً جاهزاً أو حددي أي درجة لونية لتتغير أزرار وأيقونات المتجر فوراً</p>
+
+              <div class="flex flex-wrap items-center gap-3">
+                <button type="button" data-preset-color="#d96b8a" class="preset-color-btn w-9 h-9 rounded-full border-2 border-white shadow cursor-pointer" style="background-color:#d96b8a" title="وردي ناعم"></button>
+                <button type="button" data-preset-color="#5c8d76" class="preset-color-btn w-9 h-9 rounded-full border-2 border-white shadow cursor-pointer" style="background-color:#5c8d76" title="أخضر مريمي"></button>
+                <button type="button" data-preset-color="#8b68b8" class="preset-color-btn w-9 h-9 rounded-full border-2 border-white shadow cursor-pointer" style="background-color:#8b68b8" title="لافندر"></button>
+                <button type="button" data-preset-color="#c96a4b" class="preset-color-btn w-9 h-9 rounded-full border-2 border-white shadow cursor-pointer" style="background-color:#c96a4b" title="تيراكوتا دافئ"></button>
+                <button type="button" data-preset-color="#4e7ea8" class="preset-color-btn w-9 h-9 rounded-full border-2 border-white shadow cursor-pointer" style="background-color:#4e7ea8" title="أزرق هادئ"></button>
+                <button type="button" data-preset-color="#9e2a4b" class="preset-color-btn w-9 h-9 rounded-full border-2 border-white shadow cursor-pointer" style="background-color:#9e2a4b" title="خمري ملكي"></button>
+
+                <div class="h-7 w-[1px] bg-stone-300 mx-1"></div>
+
+                <label class="inline-flex items-center gap-2 bg-white px-3 py-1.5 rounded-xl border border-stone-300 cursor-pointer text-xs font-bold text-stone-700">
+                  <input id="themeColorPickerInput" type="color" value="#d96b8a" class="w-6 h-6 border-0 bg-transparent cursor-pointer" />
+                  <span>لون مخصص</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="bg-stone-50 border border-stone-200 rounded-2xl p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-stone-700 mb-1">اسم المتجر</label>
+                <input id="settingStoreName" type="text" required class="w-full px-3.5 py-2 text-sm bg-white border border-stone-300 rounded-xl focus:outline-none focus:ring-2 ring-theme" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-stone-700 mb-1">رقم واتساب لاستقبال الطلبات (مع رمز الدولة بدون +)</label>
+                <input id="settingWhatsapp" type="text" dir="ltr" required placeholder="963900000000" class="w-full px-3.5 py-2 text-sm text-left bg-white border border-stone-300 rounded-xl focus:outline-none focus:ring-2 ring-theme" />
+              </div>
+
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold text-stone-700 mb-1">الوصف التعريفي أسفل اسم المتجر</label>
+                <input id="settingTagline" type="text" class="w-full px-3.5 py-2 text-sm bg-white border border-stone-300 rounded-xl focus:outline-none focus:ring-2 ring-theme" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-stone-700 mb-1">العملة المعروضة</label>
+                <input id="settingCurrency" type="text" required placeholder="ل.س" class="w-full px-3.5 py-2 text-sm bg-white border border-stone-300 rounded-xl focus:outline-none focus:ring-2 ring-theme" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-stone-700 mb-1">تغيير الرمز السري للمشرف (PIN)</label>
+                <input id="settingAdminPin" type="text" required minlength="4" class="w-full px-3.5 py-2 text-sm bg-white border border-stone-300 rounded-xl focus:outline-none focus:ring-2 ring-theme" />
+              </div>
+
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold text-stone-700 mb-1">صورة غلاف المتجر (رابط أو رفع صورة)</label>
+                <div class="flex items-center gap-2">
+                  <label class="shrink-0 px-3 py-2 rounded-xl bg-white border border-stone-300 hover:bg-stone-100 text-xs font-bold text-stone-700 cursor-pointer">
+                    <span>رفع غلاف</span>
+                    <input id="settingBannerFileInput" type="file" accept="image/*" class="hidden" />
+                  </label>
+                  <input id="settingBannerUrl" type="text" class="w-full px-3.5 py-2 text-xs bg-white border border-stone-300 rounded-xl focus:outline-none focus:ring-2 ring-theme" />
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-end gap-3">
+              <button type="submit" class="px-6 py-2.5 rounded-xl bg-theme text-white font-bold text-sm cursor-pointer">
+                حفظ جميع الإعدادات
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toastContainer" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] pointer-events-none"></div>
+
+  <!-- ==================== CLEAN VANILLA JS APPLICATION ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'handmade_boutique_store_v2';
+      const CART_KEY = 'handmade_boutique_cart_v2';
+
+      const CATEGORIES = [
+        'الكل',
+        'باقات الورد',
+        'كفرات الموبايل',
+        'الصمديات',
+        'زينة شعر'
+      ];
+
+      const DEMO_PRODUCTS = [
+        {
+          id: 'prod-1',
+          name: 'باقة ورد الساتان الملكية',
+          category: 'باقات الورد',
+          price: 120000,
+          description: 'باقة ورد مصنوعة يدوياً من شرائط الساتان الفاخرة تدوم للأبد مع تغليف أنيق للهدايا والمناسبات.',
+          image: 'https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=600&q=75',
+          colors: [
+            { name: 'أحمر مخملي', hex: '#be123c' },
+            { name: 'وردي باستيل', hex: '#f472b6' },
+            { name: 'أبيض لؤلؤي', hex: '#f8fafc' }
+          ]
+        },
+        {
+          id: 'prod-2',
+          name: 'كفر موبايل ريزن مع ورد مجفف',
+          category: 'كفرات الموبايل',
+          price: 65000,
+          description: 'كفر حماية شفاف مزين بالورد الطبيعي المجفف ورقائق الذهب المصبوبة يدوياً بمادة الريزن المقاومة.',
+          image: 'https://images.unsplash.com/photo-1601593346740-925612772716?auto=format&fit=crop&w=600&q=75',
+          colors: [
+            { name: 'شفاف وذهبي', hex: '#eab308' },
+            { name: 'لافندر ناعم', hex: '#a78bfa' },
+            { name: 'وردي فاتح', hex: '#fbcfe8' }
+          ]
+        },
+        {
+          id: 'prod-3',
+          name: 'صمدية ديكور كونكريت هندسية',
+          category: 'الصمديات',
+          price: 55000,
+          description: 'طقم صمدية وشمعدان مصنوع يدوياً من الجص والكونكريت المعالج بلمسة رخامية هادئة لتزيين الطاولات.',
+          image: 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=600&q=75',
+          colors: [
+            { name: 'أبيض رخامي', hex: '#f1f5f9' },
+            { name: 'بيج رملي', hex: '#d6c7b2' },
+            { name: 'رمادي حجري', hex: '#94a3b8' }
+          ]
+        },
+        {
+          id: 'prod-4',
+          name: 'طوق ومشبك شعر لؤلؤ وكريستال',
+          category: 'زينة شعر',
+          price: 40000,
+          description: 'إكسسوار شعر يدوي مرصع بحبات اللؤلؤ الصناعي الفاخر والخرز، مثالي للمناسبات والأعراس.',
+          image: 'https://images.unsplash.com/photo-1596944924616-7b38e7cfac36?auto=format&fit=crop&w=600&q=75',
+          colors: [
+            { name: 'لؤلؤي وذهبي', hex: '#f59e0b' },
+            { name: 'فضي لامع', hex: '#cbd5e1' },
+            { name: 'روز جولد', hex: '#e11d48' }
+          ]
+        }
+      ];
+
+      const DEFAULT_SETTINGS = {
+        storeName: 'متجر لمسة إبداع',
+        tagline: 'تشكيلة مميزة من باقات الورد، كفرات الموبايل، الصمديات وزينة الشعر المصممة خصيصاً لذوقكِ الرفيع',
+        bannerUrl: 'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=1200&q=75',
+        primaryColor: '#d96b8a',
+        whatsappNumber: '963900000000',
+        currency: 'ل.س',
+        adminPin: '1234',
+      };
+
+      // -------------------- STATE & PERSISTENCE --------------------
+      function loadStoreData() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) {
+            const fresh = {
+              initialized: true,
+              settings: { ...DEFAULT_SETTINGS },
+              products: JSON.parse(JSON.stringify(DEMO_PRODUCTS))
+            };
+            saveStoreData(fresh);
+            return fresh;
+          }
+          const parsed = JSON.parse(raw);
+          return {
+            initialized: true,
+            settings: { ...DEFAULT_SETTINGS, ...(parsed.settings || {}) },
+            products: Array.isArray(parsed.products) ? parsed.products : []
+          };
+        } catch (e) {
+          return {
+            initialized: true,
+            settings: { ...DEFAULT_SETTINGS },
+            products: []
+          };
+        }
+      }
+
+      function saveStoreData(data) {
+        try {
+          const payload = {
+            initialized: true,
+            settings: data.settings,
+            products: Array.isArray(data.products) ? data.products : []
+          };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        } catch (e) {
+          showToast('ذاكرة المتصفح ممتلئة! يرجى حذف بعض الصور الكبيرة أو استخدام روابط صور.', 'error');
+        }
+      }
+
+      function loadCart() {
+        try {
+          const raw = localStorage.getItem(CART_KEY);
+          return raw ? JSON.parse(raw) : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveCart(cartItems) {
+        try {
+          localStorage.setItem(CART_KEY, JSON.stringify(cartItems));
+        } catch (e) {}
+      }
+
+      let storeData = loadStoreData();
+      let cart = loadCart();
+      let activeCategory = 'الكل';
+      let selectedProductColors = {};
+      let formColors = [];
+      let toastTimer = null;
+
+      // -------------------- HELPERS --------------------
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function formatPrice(num) {
+        const val = Number(num) || 0;
+        return `${val.toLocaleString('en-US')} ${escapeHtml(storeData.settings.currency)}`;
+      }
+
+      function adjustHexBrightness(hex, amount) {
+        let clean = String(hex || '#d96b8a').replace('#', '');
+        if (clean.length === 3) clean = clean.split('').map(c => c + c).join('');
+        const num = parseInt(clean, 16);
+        if (isNaN(num)) return '#c25574';
+        const r = Math.min(255, Math.max(0, (num >> 16) + amount));
+        const g = Math.min(255, Math.max(0, ((num >> 8) & 0x00ff) + amount));
+        const b = Math.min(255, Math.max(0, (num & 0x0000ff) + amount));
+        return `#${((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1)}`;
+      }
+
+      function hexToRgba(hex, alpha) {
+        let clean = String(hex || '#d96b8a').replace('#', '');
+        if (clean.length === 3) clean = clean.split('').map(c => c + c).join('');
+        const num = parseInt(clean, 16);
+        if (isNaN(num)) return `rgba(217, 107, 138, ${alpha})`;
+        return `rgba(${(num >> 16) & 255}, ${(num >> 8) & 255}, ${num & 255}, ${alpha})`;
+      }
+
+      function applyThemeColor(hex) {
+        const root = document.documentElement;
+        root.style.setProperty('--primary', hex);
+        root.style.setProperty('--primary-hover', adjustHexBrightness(hex, -22));
+        root.style.setProperty('--primary-soft', hexToRgba(hex, 0.12));
+      }
+
+      function showToast(msg, type = 'success') {
+        const container = document.getElementById('toastContainer');
+        const bg = type === 'error' ? 'bg-red-600' : 'bg-stone-900';
+        container.innerHTML = `
+          <div class="${bg} text-white text-xs sm:text-sm font-bold px-4 py-3 rounded-2xl shadow-lg flex items-center gap-2 whitespace-nowrap">
+            <span>${type === 'error' ? '⚠️' : '✨'}</span>
+            <span>${escapeHtml(msg)}</span>
+          </div>
+        `;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { container.innerHTML = ''; }, 2800);
+      }
+
+      // Offscreen Canvas Image Compression (Max 600px, JPEG 0.75)
+      function compressImageFile(file, callback) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          const img = new Image();
+          img.onload = function () {
+            const maxDim = 600;
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) {
+                h = Math.round((h * maxDim) / w);
+                w = maxDim;
+              } else {
+                w = Math.round((w * maxDim) / h);
+                h = maxDim;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            callback(canvas.toDataURL('image/jpeg', 0.75));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      // -------------------- RENDERING STOREFRONT --------------------
+      function renderBranding() {
+        const s = storeData.settings;
+        applyThemeColor(s.primaryColor);
+        document.title = `${s.storeName} | أعمال يدوية`;
+        document.getElementById('storeNameDisplay').textContent = s.storeName;
+        document.getElementById('footerStoreName').textContent = s.storeName;
+        document.getElementById('storeTaglineDisplay').textContent = s.tagline;
+        document.getElementById('heroBannerImg').src = s.bannerUrl;
+      }
+
+      function renderCategoryTabs() {
+        const tabsEl = document.getElementById('categoryTabs');
+        tabsEl.innerHTML = CATEGORIES.map((cat) => {
+          const active = cat === activeCategory;
+          return `
+            <button
+              type="button"
+              data-cat="${escapeHtml(cat)}"
+              class="cat-tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold cursor-pointer ${
+                active
+                  ? 'bg-theme text-white shadow-xs'
+                  : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
+              }"
+            >${escapeHtml(cat)}</button>
+          `;
+        }).join('');
+
+        tabsEl.querySelectorAll('.cat-tab-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeCategory = btn.getAttribute('data-cat');
+            renderCategoryTabs();
+            renderProducts();
+          });
+        });
+      }
+
+      function renderProducts() {
+        const grid = document.getElementById('productsGrid');
+        const emptyState = document.getElementById('emptyProductsState');
+        const filtered = activeCategory === 'الكل'
+          ? storeData.products
+          : storeData.products.filter((p) => p.category === activeCategory);
+
+        document.getElementById('currentCategoryTitle').textContent =
+          activeCategory === 'الكل' ? 'جميع المنتجات' : activeCategory;
+        document.getElementById('productsCountBadge').textContent =
+          `${filtered.length} ${filtered.length === 1 ? 'منتج' : 'منتجات'}`;
+
+        if (filtered.length === 0) {
+          grid.innerHTML = '';
+          const titleEl = document.getElementById('emptyStateTitle');
+          const subEl = document.getElementById('emptyStateSubtitle');
+          if (storeData.products.length === 0) {
+            titleEl.textContent = 'لا توجد منتجات حالياً، ترقبوا إضافاتنا الجديدة قريباً!';
+            subEl.textContent = 'نعمل بكل حب على تجهيز تشكيلة مميزة من الأعمال اليدوية الرائعة.';
+          } else {
+            titleEl.textContent = 'لا توجد منتجات في هذا القسم حالياً';
+            subEl.textContent = 'تصفحي باقي الأقسام من الشريط العلوي.';
+          }
+          emptyState.classList.remove('hidden');
+          return;
+        }
+
+        emptyState.classList.add('hidden');
+
+        grid.innerHTML = filtered.map((prod) => {
+          const colors = Array.isArray(prod.colors) && prod.colors.length > 0
+            ? prod.colors
+            : [{ name: 'افتراضي', hex: storeData.settings.primaryColor }];
+
+          if (selectedProductColors[prod.id] === undefined || selectedProductColors[prod.id] >= colors.length) {
+            selectedProductColors[prod.id] = 0;
+          }
+
+          const selIdx = selectedProductColors[prod.id];
+          const activeColor = colors[selIdx];
+
+          const swatchesHtml = colors.map((c, idx) => `
+            <button
+              type="button"
+              data-prod-id="${escapeHtml(prod.id)}"
+              data-color-idx="${idx}"
+              title="${escapeHtml(c.name)}"
+              class="color-swatch-btn w-6 h-6 rounded-full border border-stone-300 cursor-pointer ${
+                idx === selIdx ? 'ring-2 ring-offset-2 ring-theme scale-110' : 'opacity-85 hover:opacity-100'
+              }"
+              style="background-color:${escapeHtml(c.hex)}"
+            ></button>
+          `).join('');
+
+          return `
+            <article class="bg-white rounded-2xl border border-stone-200 shadow-2xs flex flex-col overflow-hidden">
+              <div class="relative aspect-square w-full overflow-hidden bg-stone-100">
+                <img
+                  src="${escapeHtml(prod.image)}"
+                  onerror="this.src='https://placehold.co/500x500/f3e8ee/d96b8a?text=Handmade'"
+                  alt="${escapeHtml(prod.name)}"
+                  loading="lazy"
+                  class="w-full h-full object-cover"
+                />
+                <span class="absolute top-2.5 right-2.5 bg-white/90 text-stone-700 text-[10px] sm:text-xs font-bold px-2.5 py-1 rounded-full">
+                  ${escapeHtml(prod.category)}
+                </span>
+              </div>
+
+              <div class="p-3 sm:p-4 flex-1 flex flex-col justify-between">
+                <div>
+                  <h3 class="text-sm sm:text-base font-extrabold text-stone-800 line-clamp-1">${escapeHtml(prod.name)}</h3>
+                  <p class="text-[11px] sm:text-xs text-stone-500 mt-1 line-clamp-2 font-tajawal">${escapeHtml(prod.description)}</p>
+                </div>
+
+                <div class="mt-3 pt-2.5 border-t border-stone-100 space-y-2.5">
+                  <div class="text-sm sm:text-base font-extrabold text-theme">${formatPrice(prod.price)}</div>
+
+                  <div>
+                    <div class="flex items-center justify-between text-[11px] text-stone-500 mb-1.5">
+                      <span>اللون المتوفر:</span>
+                      <span class="font-bold text-stone-700">${escapeHtml(activeColor.name)}</span>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">${swatchesHtml}</div>
+                  </div>
+
+                  <button
+                    type="button"
+                    data-add-id="${escapeHtml(prod.id)}"
+                    class="add-to-cart-btn w-full py-2.5 px-3 rounded-xl bg-theme text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 cursor-pointer"
+                  >
+                    <span>+ أضف للسلة</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('.color-swatch-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            selectedProductColors[btn.getAttribute('data-prod-id')] = Number(btn.getAttribute('data-color-idx'));
+            renderProducts();
+          });
+        });
+
+        grid.querySelectorAll('.add-to-cart-btn').forEach((btn) => {
+          btn.addEventListener('click', () => addToCart(btn.getAttribute('data-add-id')));
+        });
+      }
+
+      // -------------------- CART & WHATSAPP --------------------
+      function addToCart(productId) {
+        const prod = storeData.products.find((p) => p.id === productId);
+        if (!prod) return;
+
+        const colors = Array.isArray(prod.colors) && prod.colors.length > 0
+          ? prod.colors
+          : [{ name: 'افتراضي', hex: storeData.settings.primaryColor }];
+        const chosen = colors[selectedProductColors[prod.id] || 0] || colors[0];
+
+        const existing = cart.find((i) => i.productId === prod.id && i.colorName === chosen.name);
+        if (existing) {
+          existing.quantity += 1;
+        } else {
+          cart.push({
+            key: `${prod.id}__${chosen.name}`,
+            productId: prod.id,
+            name: prod.name,
+            price: Number(prod.price) || 0,
+            image: prod.image,
+            colorName: chosen.name,
+            colorHex: chosen.hex,
+            quantity: 1
+          });
+        }
+
+        saveCart(cart);
+        updateCartUI();
+        showToast(`تمت إضافة "${prod.name}" (${chosen.name}) للسلة`);
+      }
+
+      function updateCartUI() {
+        const count = cart.reduce((sum, i) => sum + i.quantity, 0);
+        const total = cart.reduce((sum, i) => sum + i.price * i.quantity, 0);
+
+        document.getElementById('cartBadge').textContent = count;
+        document.getElementById('cartDrawerSubtitle').textContent = `${count} ${count === 1 ? 'قطعة مختارة' : 'قطع مختارة'}`;
+        document.getElementById('cartTotalPrice').textContent = formatPrice(total);
+
+        const container = document.getElementById('cartItemsContainer');
+        const footer = document.getElementById('cartCheckoutSection');
+
+        if (cart.length === 0) {
+          footer.classList.add('hidden');
+          container.innerHTML = `
+            <div class="h-full flex flex-col items-center justify-center text-center py-12 px-4">
+              <div class="w-16 h-16 rounded-full bg-theme-soft text-theme flex items-center justify-center mb-3">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                </svg>
+              </div>
+              <h3 class="text-base font-bold text-stone-700">سلة المشتريات فارغة</h3>
+              <p class="text-xs text-stone-500 mt-1 max-w-xs">تصفحي المنتجات الجميلة في المتجر واضغطي على "أضف للسلة".</p>
+            </div>
+          `;
+          return;
+        }
+
+        footer.classList.remove('hidden');
+        container.innerHTML = cart.map((item) => `
+          <div class="flex gap-3 p-3 bg-stone-50 border border-stone-200 rounded-2xl items-center">
+            <img
+              src="${escapeHtml(item.image)}"
+              onerror="this.src='https://placehold.co/100x100/f3e8ee/d96b8a?text=Item'"
+              alt="${escapeHtml(item.name)}"
+              class="w-16 h-16 rounded-xl object-cover shrink-0 border border-stone-200"
+            />
+            <div class="flex-1 min-w-0">
+              <h4 class="text-xs sm:text-sm font-extrabold text-stone-800 truncate">${escapeHtml(item.name)}</h4>
+              <div class="flex items-center gap-1.5 mt-1">
+                <span class="w-3.5 h-3.5 rounded-full border border-stone-300 shrink-0" style="background-color:${escapeHtml(item.colorHex)}"></span>
+                <span class="text-[11px] font-semibold text-stone-600">اللون: ${escapeHtml(item.colorName)}</span>
+              </div>
+              <div class="text-xs font-extrabold text-theme mt-1">${formatPrice(item.price * item.quantity)}</div>
+            </div>
+
+            <div class="flex flex-col items-end gap-2 shrink-0">
+              <button type="button" data-del-key="${escapeHtml(item.key)}" class="cart-del-btn text-stone-400 hover:text-red-500 p-1 cursor-pointer" title="حذف">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                </svg>
+              </button>
+              <div class="flex items-center bg-white border border-stone-200 rounded-xl overflow-hidden">
+                <button type="button" data-qty-key="${escapeHtml(item.key)}" data-delta="1" class="cart-qty-btn w-7 h-7 flex items-center justify-center font-bold text-sm hover:bg-stone-100 cursor-pointer">+</button>
+                <span class="px-2 text-xs font-extrabold">${item.quantity}</span>
+                <button type="button" data-qty-key="${escapeHtml(item.key)}" data-delta="-1" class="cart-qty-btn w-7 h-7 flex items-center justify-center font-bold text-sm hover:bg-stone-100 cursor-pointer">-</button>
+              </div>
+            </div>
+          </div>
+        `).join('');
+
+        container.querySelectorAll('.cart-qty-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const key = btn.getAttribute('data-qty-key');
+            const delta = Number(btn.getAttribute('data-delta'));
+            const idx = cart.findIndex((i) => i.key === key);
+            if (idx !== -1) {
+              cart[idx].quantity += delta;
+              if (cart[idx].quantity <= 0) cart.splice(idx, 1);
+              saveCart(cart);
+              updateCartUI();
+            }
+          });
+        });
+
+        container.querySelectorAll('.cart-del-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const key = btn.getAttribute('data-del-key');
+            cart = cart.filter((i) => i.key !== key);
+            saveCart(cart);
+            updateCartUI();
+          });
+        });
+      }
+
+      function sendWhatsappOrder() {
+        if (cart.length === 0) {
+          showToast('السلة فارغة! أضيفي منتجات أولاً.', 'error');
+          return;
+        }
+        const name = document.getElementById('customerNameInput').value.trim();
+        const address = document.getElementById('customerAddressInput').value.trim();
+        if (!name) {
+          showToast('يرجى كتابة الاسم الكامل قبل إرسال الطلب.', 'error');
+          document.getElementById('customerNameInput').focus();
+          return;
+        }
+
+        const { storeName, whatsappNumber, currency } = storeData.settings;
+        const phone = String(whatsappNumber).replace(/\D/g, '');
+        const total = cart.reduce((sum, i) => sum + i.price * i.quantity, 0);
+
+        const lines = [
+          `مرحباً *${storeName}* 🌸`,
+          `أرغب بتأكيد الطلب التالي:`,
+          `------------------------------`,
+          `👤 *الاسم:* ${name}`
+        ];
+        if (address) lines.push(`📍 *العنوان / ملاحظات:* ${address}`);
+        lines.push(`------------------------------`);
+        lines.push(`🛍️ *تفاصيل الطلب:*`);
+
+        cart.forEach((item, idx) => {
+          const sub = (item.price * item.quantity).toLocaleString('en-US');
+          lines.push(`${idx + 1}. *${item.name}*`);
+          lines.push(`   • اللون: ${item.colorName}`);
+          lines.push(`   • الكمية: ${item.quantity} × ${item.price.toLocaleString('en-US')} = ${sub} ${currency}`);
+        });
+
+        lines.push(`------------------------------`);
+        lines.push(`💰 *المجموع الكلي:* ${total.toLocaleString('en-US')} ${currency}`);
+        lines.push(`شكراً لكم ✨`);
+
+        window.open(`https://wa.me/${phone}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener,noreferrer');
+      }
+
+      // -------------------- ADMIN PANEL LOGIC --------------------
+      function renderFormColors() {
+        const box = document.getElementById('adminProductColorsList');
+        if (formColors.length === 0) {
+          box.innerHTML = `<span class="text-xs text-stone-400">لم تتم إضافة ألوان بعد (أضيفي لوناً واحداً على الأقل).</span>`;
+          return;
+        }
+        box.innerHTML = formColors.map((c, idx) => `
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-stone-100 border border-stone-300 text-xs font-bold text-stone-700">
+            <span class="w-3.5 h-3.5 rounded-full border border-stone-300" style="background-color:${escapeHtml(c.hex)}"></span>
+            <span>${escapeHtml(c.name)}</span>
+            <button type="button" data-rm-color="${idx}" class="rm-color-btn text-stone-400 hover:text-red-600 font-extrabold px-1 cursor-pointer">×</button>
+          </span>
+        `).join('');
+
+        box.querySelectorAll('.rm-color-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            formColors.splice(Number(btn.getAttribute('data-rm-color')), 1);
+            renderFormColors();
+          });
+        });
+      }
+
+      function resetProductForm() {
+        document.getElementById('editProductId').value = '';
+        document.getElementById('productFormTitle').textContent = 'إضافة منتج جديد';
+        document.getElementById('saveProductSubmitBtn').textContent = 'حفظ المنتج في المتجر';
+        document.getElementById('resetProductFormBtn').classList.add('hidden');
+        document.getElementById('productForm').reset();
+        document.getElementById('prodPreviewImg').src = 'https://placehold.co/100x100/f3e8ee/d96b8a?text=صورة';
+        formColors = [{ name: 'وردي ناعم', hex: '#d96b8a' }];
+        renderFormColors();
+      }
+
+      function renderAdminProducts() {
+        const list = document.getElementById('adminProductsList');
+        const clearBtn = document.getElementById('clearAllProductsBtn');
+        const confirmBox = document.getElementById('clearAllConfirmBox');
+
+        document.getElementById('adminProductsCount').textContent = storeData.products.length;
+
+        if (storeData.products.length === 0) {
+          clearBtn.classList.add('hidden');
+          confirmBox.classList.add('hidden');
+          list.innerHTML = `
+            <div class="md:col-span-2 text-center py-8 px-4 bg-stone-50 border border-dashed border-stone-300 rounded-2xl">
+              <p class="text-sm font-bold text-stone-700">المتجر فارغ حالياً وجاهز لإضافة منتجاتكِ الخاصة ✨</p>
+              <p class="text-xs text-stone-500 mt-1">استخدمي نموذج "إضافة منتج جديد" بالأعلى لتنزيل أول قطعة في متجركِ.</p>
+            </div>
+          `;
+          return;
+        }
+
+        clearBtn.classList.remove('hidden');
+        list.innerHTML = storeData.products.map((p) => {
+          const dots = (p.colors || []).map(c =>
+            `<span class="w-3 h-3 rounded-full border border-stone-300" style="background-color:${escapeHtml(c.hex)}" title="${escapeHtml(c.name)}"></span>`
+          ).join('');
+
+          return `
+            <div class="flex items-center gap-3 p-3 bg-white border border-stone-200 rounded-2xl">
+              <img src="${escapeHtml(p.image)}" onerror="this.src='https://placehold.co/100x100/f3e8ee/d96b8a?text=Item'" alt="${escapeHtml(p.name)}" class="w-16 h-16 rounded-xl object-cover shrink-0 border border-stone-200" />
+              <div class="flex-1 min-w-0">
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-theme-soft text-theme">${escapeHtml(p.category)}</span>
+                <h4 class="text-sm font-extrabold text-stone-800 truncate mt-0.5">${escapeHtml(p.name)}</h4>
+                <div class="flex items-center gap-2 mt-1">
+                  <span class="text-xs font-bold text-stone-600">${formatPrice(p.price)}</span>
+                  <div class="flex items-center gap-1">${dots}</div>
+                </div>
+              </div>
+              <div class="flex flex-col gap-1.5 shrink-0">
+                <button type="button" data-edit-id="${escapeHtml(p.id)}" class="adm-edit-btn px-3 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-bold cursor-pointer">تعديل</button>
+                <button type="button" data-del-id="${escapeHtml(p.id)}" class="adm-del-btn px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold cursor-pointer">حذف</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        list.querySelectorAll('.adm-edit-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const prod = storeData.products.find(x => x.id === btn.getAttribute('data-edit-id'));
+            if (!prod) return;
+            document.getElementById('editProductId').value = prod.id;
+            document.getElementById('productFormTitle').textContent = `تعديل: ${prod.name}`;
+            document.getElementById('saveProductSubmitBtn').textContent = 'تحديث المنتج';
+            document.getElementById('resetProductFormBtn').classList.remove('hidden');
+            document.getElementById('prodNameInput').value = prod.name;
+            document.getElementById('prodCategoryInput').value = prod.category;
+            document.getElementById('prodPriceInput').value = prod.price;
+            document.getElementById('prodDescInput').value = prod.description;
+            document.getElementById('prodImageUrlInput').value = prod.image;
+            document.getElementById('prodPreviewImg').src = prod.image;
+            formColors = JSON.parse(JSON.stringify(prod.colors || []));
+            renderFormColors();
+            document.getElementById('adminModalScrollArea').scrollTop = 0;
+          });
+        });
+
+        list.querySelectorAll('.adm-del-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-del-id');
+            storeData.products = storeData.products.filter(x => x.id !== id);
+            saveStoreData(storeData);
+            renderAdminProducts();
+            renderProducts();
+            showToast('تم حذف المنتج');
+          });
+        });
+      }
+
+      function populateSettingsForm() {
+        const s = storeData.settings;
+        document.getElementById('themeColorPickerInput').value = s.primaryColor;
+        document.getElementById('settingStoreName').value = s.storeName;
+        document.getElementById('settingWhatsapp').value = s.whatsappNumber;
+        document.getElementById('settingTagline').value = s.tagline;
+        document.getElementById('settingCurrency').value = s.currency;
+        document.getElementById('settingAdminPin').value = s.adminPin;
+        document.getElementById('settingBannerUrl').value = s.bannerUrl;
+      }
+
+      // -------------------- EVENTS --------------------
+      function initEvents() {
+        const cartOverlay = document.getElementById('cartOverlay');
+        document.getElementById('openCartBtn').addEventListener('click', () => {
+          updateCartUI();
+          cartOverlay.classList.remove('hidden');
+        });
+        document.getElementById('closeCartBtn').addEventListener('click', () => cartOverlay.classList.add('hidden'));
+        document.getElementById('cartBackdrop').addEventListener('click', () => cartOverlay.classList.add('hidden'));
+        document.getElementById('sendWhatsappBtn').addEventListener('click', sendWhatsappOrder);
+
+        // Admin Login
+        const loginModal = document.getElementById('adminLoginModal');
+        const dashModal = document.getElementById('adminDashboardModal');
+
+        document.getElementById('openAdminLoginBtn').addEventListener('click', () => {
+          document.getElementById('adminPinInput').value = '';
+          document.getElementById('adminPinError').classList.add('hidden');
+          loginModal.classList.remove('hidden');
+          document.getElementById('adminPinInput').focus();
+        });
+        document.getElementById('cancelAdminLoginBtn').addEventListener('click', () => loginModal.classList.add('hidden'));
+        document.getElementById('adminLoginBackdrop').addEventListener('click', () => loginModal.classList.add('hidden'));
+
+        document.getElementById('adminLoginForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          if (document.getElementById('adminPinInput').value.trim() === storeData.settings.adminPin) {
+            loginModal.classList.add('hidden');
+            resetProductForm();
+            renderAdminProducts();
+            populateSettingsForm();
+            dashModal.classList.remove('hidden');
+          } else {
+            document.getElementById('adminPinError').classList.remove('hidden');
+          }
+        });
+
+        document.getElementById('closeAdminDashboardBtn').addEventListener('click', () => dashModal.classList.add('hidden'));
+
+        // Admin Tabs
+        document.querySelectorAll('.admin-tab-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const tab = btn.getAttribute('data-admin-tab');
+            document.querySelectorAll('.admin-tab-btn').forEach((b) => {
+              b.classList.remove('border-theme', 'text-theme', 'bg-white');
+              b.classList.add('border-transparent', 'text-stone-500');
+            });
+            btn.classList.add('border-theme', 'text-theme', 'bg-white');
+            btn.classList.remove('border-transparent', 'text-stone-500');
+
+            document.getElementById('adminTabProducts').classList.toggle('hidden', tab !== 'products');
+            document.getElementById('adminTabSettings').classList.toggle('hidden', tab !== 'settings');
+          });
+        });
+
+        // Image Compression & Preview
+        document.getElementById('prodImageFileInput').addEventListener('change', (e) => {
+          compressImageFile(e.target.files[0], (dataUrl) => {
+            document.getElementById('prodImageUrlInput').value = dataUrl;
+            document.getElementById('prodPreviewImg').src = dataUrl;
+          });
+        });
+        document.getElementById('prodImageUrlInput').addEventListener('input', (e) => {
+          const val = e.target.value.trim();
+          if (val) document.getElementById('prodPreviewImg').src = val;
+        });
+
+        // Color Chips
+        document.getElementById('addColorChipBtn').addEventListener('click', () => {
+          const hex = document.getElementById('newColorPicker').value;
+          const nameEl = document.getElementById('newColorNameInput');
+          const name = nameEl.value.trim();
+          if (!name) {
+            showToast('اكتبي اسم اللون أولاً', 'error');
+            nameEl.focus();
+            return;
+          }
+          formColors.push({ name, hex });
+          nameEl.value = '';
+          renderFormColors();
+        });
+
+        document.getElementById('resetProductFormBtn').addEventListener('click', resetProductForm);
+
+        // Clear All & Restore Demo
+        document.getElementById('clearAllProductsBtn').addEventListener('click', () => {
+          document.getElementById('clearAllConfirmBox').classList.remove('hidden');
+        });
+        document.getElementById('cancelClearAllBtn').addEventListener('click', () => {
+          document.getElementById('clearAllConfirmBox').classList.add('hidden');
+        });
+        document.getElementById('confirmClearAllBtn').addEventListener('click', () => {
+          storeData.products = [];
+          selectedProductColors = {};
+          saveStoreData(storeData);
+          document.getElementById('clearAllConfirmBox').classList.add('hidden');
+          resetProductForm();
+          renderAdminProducts();
+          renderProducts();
+          showToast('تم تفريغ المتجر بالكامل! يمكنكِ الآن تنزيل منتجاتكِ ✨');
+        });
+        document.getElementById('restoreDemoProductsBtn').addEventListener('click', () => {
+          storeData.products = JSON.parse(JSON.stringify(DEMO_PRODUCTS));
+          saveStoreData(storeData);
+          renderAdminProducts();
+          renderProducts();
+          showToast('تمت استعادة المنتجات التجريبية');
+        });
+
+        // Save Product
+        document.getElementById('productForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          if (formColors.length === 0) {
+            showToast('أضيفي لوناً واحداً متوفراً على الأقل.', 'error');
+            return;
+          }
+          const editId = document.getElementById('editProductId').value;
+          const prodObj = {
+            id: editId || 'prod-' + Date.now(),
+            name: document.getElementById('prodNameInput').value.trim(),
+            category: document.getElementById('prodCategoryInput').value,
+            price: Number(document.getElementById('prodPriceInput').value) || 0,
+            description: document.getElementById('prodDescInput').value.trim(),
+            image: document.getElementById('prodImageUrlInput').value.trim() || 'https://placehold.co/500x500/f3e8ee/d96b8a?text=Handmade',
+            colors: [...formColors]
+          };
+
+          if (editId) {
+            const idx = storeData.products.findIndex(x => x.id === editId);
+            if (idx !== -1) storeData.products[idx] = prodObj;
+            showToast('تم تحديث المنتج بنجاح ✨');
+          } else {
+            storeData.products.unshift(prodObj);
+            showToast('تمت إضافة المنتج للمتجر ✨');
+          }
+
+          saveStoreData(storeData);
+          resetProductForm();
+          renderAdminProducts();
+          renderProducts();
+        });
+
+        // Theme Colors & Settings
+        document.querySelectorAll('.preset-color-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const c = btn.getAttribute('data-preset-color');
+            document.getElementById('themeColorPickerInput').value = c;
+            applyThemeColor(c);
+          });
+        });
+        document.getElementById('themeColorPickerInput').addEventListener('input', (e) => applyThemeColor(e.target.value));
+
+        document.getElementById('settingBannerFileInput').addEventListener('change', (e) => {
+          compressImageFile(e.target.files[0], (dataUrl) => {
+            document.getElementById('settingBannerUrl').value = dataUrl;
+          });
+        });
+
+        document.getElementById('storeSettingsForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          storeData.settings = {
+            primaryColor: document.getElementById('themeColorPickerInput').value,
+            storeName: document.getElementById('settingStoreName').value.trim() || 'متجر لمسة إبداع',
+            whatsappNumber: document.getElementById('settingWhatsapp').value.trim() || '963900000000',
+            tagline: document.getElementById('settingTagline').value.trim(),
+            currency: document.getElementById('settingCurrency').value.trim() || 'ل.س',
+            adminPin: document.getElementById('settingAdminPin').value.trim() || '1234',
+            bannerUrl: document.getElementById('settingBannerUrl').value.trim() || DEFAULT_SETTINGS.bannerUrl
+          };
+          saveStoreData(storeData);
+          renderBranding();
+          renderCategoryTabs();
+          renderProducts();
+          updateCartUI();
+          showToast('تم حفظ إعدادات المتجر بنجاح 🎨');
+        });
+      }
+
+      // -------------------- START APP --------------------
+      renderBranding();
+      renderCategoryTabs();
+      renderProducts();
+      updateCartUI();
+      initEvents();
+    })();
+  </script>
+</body>
+</html>
